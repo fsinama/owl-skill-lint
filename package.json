@@ -1,0 +1,55 @@
+{
+  "name": "owl-skill-lint",
+  "version": "0.1.0",
+  "description": "Static linter for AI skill and prompt files: frontmatter, required sections, ambiguity and token budgets.",
+  "license": "MIT",
+  "author": "Florian Sinama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsinama/owl-skill-lint.git"
+  },
+  "keywords": [
+    "lint",
+    "skills",
+    "prompts",
+    "llm",
+    "agents",
+    "markdown",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "owl-skill-lint": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "biome check . && tsc -p tsconfig.json",
+    "format": "biome check --write .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}
