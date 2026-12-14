@@ -53,7 +53,7 @@ function splitRuleList(raw: string): string[] {
 
 /** Parses a Markdown document with optional YAML frontmatter. */
 export function parseMarkdown(source: string): ParsedDocument {
-  const text = source.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const text = source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const lines = text.split("\n");
   let hasFrontmatter = false;
   let frontmatter: Record<string, unknown> | undefined;
