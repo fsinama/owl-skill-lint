@@ -20,7 +20,7 @@ describe("parseMarkdown", () => {
   });
 
   it("normalizes CRLF and a byte order mark", () => {
-    const doc = parseMarkdown("﻿---\r\nname: x\r\n---\r\n## A\r\n");
+    const doc = parseMarkdown("\uFEFF---\r\nname: x\r\n---\r\n## A\r\n");
     assert.equal(doc.frontmatter?.name, "x");
     assert.equal(doc.headings[0]?.text, "A");
   });
